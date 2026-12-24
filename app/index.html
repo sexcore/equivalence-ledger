@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Equivalence Ledger: factual claims judged under a rule named before judging, on GenLayer Studio chain 61999.">
+<title>Equivalence Ledger on GenLayer</title>
+<style>
+:root{
+  --paper:#050505;--paper2:#111111;--ink:#e8e8e8;--muted:#a3a3a3;
+  --rule:#3a3a3a;--seal:#c8c8c8;--gold:#8f8f8f;--field:#0d0d0d;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(232,232,232,.035) 31px 32px);
+}
+::selection{background:var(--seal);color:var(--paper)}
+a{color:var(--seal);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--seal);outline-offset:3px;
+}
+.sheet{
+  width:min(1180px,100%);margin:0 auto;padding:18px 18px 64px;
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+  min-height:100vh;background:rgba(17,17,17,.72);
+}
+.audit-rail{
+  position:fixed;left:18px;bottom:18px;z-index:20;
+  display:flex;align-items:center;gap:12px;
+  padding:11px 18px 11px 13px;border:1px solid rgba(232,232,232,.38);border-radius:14px;
+  background:rgba(14,14,14,.58);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 44px rgba(0,0,0,.55);
+  color:var(--ink);text-decoration:none;
+}
+.audit-rail img{width:30px;height:auto;display:block;flex:none}
+.audit-rail .audit-text{display:block}
+.audit-rail .audit-by{
+  display:block;font-family:var(--sans);font-size:8px;letter-spacing:.26em;
+  text-transform:uppercase;color:#bdbdbd;margin-bottom:3px;
+}
+.audit-rail .audit-name{
+  display:block;font-family:var(--serif);font-size:19px;line-height:1;white-space:nowrap;color:#f2f2f2;
+}
+.audit-rail:hover{border-color:rgba(255,255,255,.65);color:#fff}
+.audit-rail:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.masthead{
+  display:flex;justify-content:space-between;gap:18px;align-items:flex-start;
+  padding:10px 0 14px;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);
+  font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+}
+.masthead strong{font-weight:700}
+.masthead .folio{text-align:right;color:var(--muted)}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--ink);position:relative}
+.kicker{
+  font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--seal);margin:0 0 18px;
+}
+h1{
+  font-size:clamp(54px,15vw,132px);line-height:.86;font-weight:400;letter-spacing:-.055em;
+  margin:0;max-width:900px;
+}
+h1 em{font-style:italic;font-weight:400}
+.dek{
+  display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px;
+}
+.dek p{font-size:clamp(19px,5vw,27px);line-height:1.35;margin:0;max-width:760px}
+.dek .aside{
+  border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);
+  font-size:16px;line-height:1.55;
+}
+.seal{
+  width:92px;height:92px;border:2px solid var(--seal);border-radius:50%;
+  color:var(--seal);display:grid;place-items:center;text-align:center;
+  font-family:var(--sans);font-size:10px;letter-spacing:.18em;line-height:1.5;
+  text-transform:uppercase;transform:rotate(-7deg);margin-top:26px;
+  box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--seal);
+}
+.contract-line{
+  padding:16px 0;border-bottom:1px solid var(--rule);
+  display:grid;gap:10px;font-family:var(--mono);font-size:13px;line-height:1.6;
+  word-break:break-all;
+}
+.contract-line nav{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;word-break:normal}
+.contract-line nav a{margin-right:18px}
+.rules{
+  display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--ink);
+}
+.rule{padding:20px 0;border-bottom:1px solid var(--rule)}
+.rule:last-child{border-bottom:0}
+.rule b{
+  display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--seal);margin-bottom:8px;
+}
+.rule span{font-size:20px;line-height:1.35}
+section.ledger{padding:34px 0 8px;border-bottom:1px solid var(--ink)}
+.section-head{
+  display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:baseline;margin-bottom:18px;
+}
+.no{
+  font-family:var(--sans);font-size:12px;letter-spacing:.16em;color:var(--seal);
+  border-top:2px solid var(--seal);padding-top:7px;
+}
+h2{font-size:clamp(34px,9vw,58px);line-height:.95;font-weight:400;letter-spacing:-.035em;margin:0}
+.section-note{color:var(--muted);line-height:1.6;margin:12px 0 0 66px;max-width:680px}
+.docket{
+  margin:22px 0 26px 66px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:18px 0;
+}
+pre{
+  white-space:pre-wrap;word-break:break-word;margin:0;font-family:var(--mono);
+  font-size:14px;line-height:1.65;color:var(--ink);
+}
+#state{font-size:clamp(20px,6vw,34px);line-height:1.25;font-family:var(--serif)}
+#out:empty::before{content:"No entry read yet. Claim 0 is the seeded record.";color:var(--muted);font-family:var(--serif);font-style:italic}
+.actions{margin:18px 0 26px 66px;display:flex;flex-wrap:wrap;gap:10px}
+button{
+  appearance:none;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);
+  padding:12px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:#e8e8e8;border-color:#e8e8e8;color:#050505}
+button.primary:hover:not(:disabled){background:#bdbdbd;border-color:#bdbdbd;color:#050505}
+button:disabled{opacity:.35;cursor:not-allowed}
+form.ledger-form{margin:8px 0 28px 66px}
+label{
+  display:block;margin:22px 0 7px;font-family:var(--sans);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+}
+input,select{
+  width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;
+  color:var(--ink);padding:10px 2px 12px;font-size:19px;line-height:1.35;
+}
+input:focus,select:focus{border-bottom-color:var(--seal);background:rgba(255,255,255,.04)}
+select{appearance:none}
+.wallet-line{margin-left:66px;font-family:var(--mono);font-size:14px;word-break:break-all}
+.preview-box{background:#050505;border:1px solid var(--rule);color:var(--ink);padding:22px;margin-left:66px}
+.preview-box pre{color:var(--ink)}
+option{background:#111111;color:#e8e8e8}
+.limits{
+  display:grid;gap:14px;padding:30px 0 0;color:var(--muted);line-height:1.65;
+}
+.limits strong{color:var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+footer{
+  margin-top:44px;padding-top:14px;border-top:4px double var(--ink);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+@media (min-width:760px){
+  .sheet{padding:26px 44px 72px}
+  .hero{padding:64px 0 42px}
+  .dek{grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);align-items:start}
+  .dek .aside{border-top:0;border-left:1px solid var(--rule);padding:2px 0 2px 20px}
+  .seal{margin:28px 0 0 auto}
+  .contract-line{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .rules{grid-template-columns:repeat(3,1fr)}
+  .rule{padding:22px 24px 24px 0;border-bottom:0;border-right:1px solid var(--rule);margin-right:24px}
+  .rule:last-child{border-right:0;margin-right:0;padding-right:0}
+  .limits{grid-template-columns:180px 1fr}
+}
+@media (max-width:520px){
+  .sheet{border-left:0;border-right:0;padding-left:16px;padding-right:16px;padding-bottom:104px}
+  .audit-rail{left:10px;bottom:10px;gap:9px;padding:8px 14px 8px 10px;border-radius:12px}
+  .audit-rail img{width:24px}
+  .audit-rail .audit-by{font-size:7px}
+  .audit-rail .audit-name{font-size:16px}
+  .masthead{font-size:10px}
+  .section-head{grid-template-columns:38px 1fr}
+  .section-note,.docket,.actions,form.ledger-form,.wallet-line,.preview-box{margin-left:0}
+  .preview-box{padding:18px}
+  button{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="audit-rail" href="https://veinspire.amd7.workers.dev/" aria-label="Audited by VEIN Skyscraper">
+  <img src="skyscraper-logo.webp" alt="" width="120" height="165">
+  <span class="audit-text"><span class="audit-by">Audited by</span><span class="audit-name">VEIN Skyscraper</span></span>
+</a>
+<main class="sheet">
+  <header class="masthead">
+    <div><strong>GenLayer Studio</strong><br>Chain 61999</div>
+    <div class="folio">Court ledger<br>Testnet record</div>
+  </header>
+
+  <div class="hero">
+    <p class="kicker">Equivalence, entered before judgment</p>
+    <h1>The rule is named <em>first.</em></h1>
+    <div class="dek">
+      <p>Equivalence Ledger judges a factual claim against evidence only after the standard of equivalence is placed on record.</p>
+      <p class="aside">Validators strip hidden page text before any model reads it. Verdict, reasoning, rule and evidence hash remain on-chain.</p>
+    </div>
+    <div class="seal" aria-hidden="true">Rule<br>before<br>verdict</div>
+  </div>
+
+  <div class="contract-line">
+    <div>Contract<br>0xcCa3f2F3C9CcDcA1C36deC431b8a413b62b19A6A</div>
+    <nav aria-label="Contract links">
+      <a href="https://explorer-studio.genlayer.com/address/0xcCa3f2F3C9CcDcA1C36deC431b8a413b62b19A6A">Explorer</a>
+      <a href="https://studio.genlayer.com/?import-contract=0xcCa3f2F3C9CcDcA1C36deC431b8a413b62b19A6A">Studio</a>
+      <a href="https://github.com/sexcore/vein-builds/tree/main/equivalence-ledger">Source</a>
+    </nav>
+  </div>
+
+  <div class="rules" aria-label="Equivalence rules">
+    <div class="rule"><b>I. Exact</b><span>The evidence must support the claim as stated.</span></div>
+    <div class="rule"><b>II. Comparative</b><span>Meaning may differ in form, never for numeric claims.</span></div>
+    <div class="rule"><b>III. Undecidable</b><span>An honest refusal is a permitted verdict.</span></div>
+  </div>
+
+  <section class="ledger" aria-labelledby="state-title">
+    <div class="section-head"><div class="no">01</div><h2 id="state-title">Live docket</h2></div>
+    <p class="section-note">Read directly from the contract. No wallet is required to inspect the record.</p>
+    <div class="docket"><pre id="state">reading...</pre></div>
+    <div class="actions"><button id="refresh" type="button">Refresh reads</button></div>
+  </section>
+
+  <section class="ledger" aria-labelledby="record-title">
+    <div class="section-head"><div class="no">02</div><h2 id="record-title">Read the record</h2></div>
+    <p class="section-note">Claim 0 is the seeded entry. Read it before trusting the design.</p>
+    <form class="ledger-form" onsubmit="return false">
+      <label for="itemid">Claim id</label>
+      <input id="itemid" type="number" value="0" min="0" inputmode="numeric">
+    </form>
+    <div class="actions">
+      <button id="load" class="primary" type="button">Read claim</button>
+      <button id="resolve" type="button">Preview resolve</button>
+      <button id="appeal" type="button">Preview appeal</button>
+    </div>
+    <div class="docket"><pre id="out"></pre></div>
+  </section>
+
+  <section class="ledger" aria-labelledby="claim-title">
+    <div class="section-head"><div class="no">03</div><h2 id="claim-title">Enter a claim</h2></div>
+    <p class="section-note">State the claim, cite one https evidence page, then name the rule. Nothing is signed from this form.</p>
+    <form class="ledger-form" onsubmit="return false">
+      <label for="statement">Claim statement</label>
+      <input id="statement" value="The page states the number 42">
+      <label for="evidence_url">Evidence URL (https)</label>
+      <input id="evidence_url" value="https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_control.html">
+      <label for="rule">Equivalence rule</label>
+      <select id="rule"><option>exact</option><option>undecidable</option><option>comparative</option></select>
+    </form>
+    <div class="actions"><button id="submit" class="primary" type="button">Preview submit</button></div>
+  </section>
+
+  <section class="ledger" aria-labelledby="wallet-title">
+    <div class="section-head"><div class="no">04</div><h2 id="wallet-title">Wallet and preview</h2></div>
+    <p class="section-note">Writes send one transaction to the Studio consensus contract carrying your method call to the contract above, with the live fee deposit read from the chain. Preview first, read it, then send. Testnet GEN only.</p>
+    <p class="wallet-line" id="acct">not connected, reads need no wallet</p>
+    <div class="actions"><button id="connect" type="button">Connect wallet, Studio chain 61999</button></div>
+    <div class="preview-box"><pre id="preview">nothing previewed yet</pre></div>
+    <div class="actions"><button id="send" class="primary" type="button" disabled>Send previewed transaction</button></div>
+  </section>
+
+  <div class="limits">
+    <span aria-hidden="true"></span>
+    <p>Hidden hands lose their grip here, never their existence. Visible words can still wear a mask. One verdict is weather; many verdicts become climate.</p>
+  </div>
+
+  <footer>
+    <span>Equivalence Ledger</span>
+    <span>Rule named before judging</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
