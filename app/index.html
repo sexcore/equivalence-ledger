@@ -59,7 +59,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
 }
 .masthead strong{font-weight:700}
 .masthead .folio{text-align:right;color:var(--muted)}
-.hero{padding:42px 0 30px;border-bottom:1px solid var(--ink);position:relative}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.hero-logo{
+  position:absolute;right:-56px;top:50%;transform:translateY(-50%);
+  width:min(540px,64vw);height:auto;opacity:.15;pointer-events:none;user-select:none;
+}
+.hero .kicker,.hero h1,.hero .dek,.hero .seal{position:relative;z-index:1}
 .kicker{
   font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--seal);margin:0 0 18px;
@@ -175,6 +180,7 @@ footer{
   .audit-rail .audit-by{font-size:7px}
   .audit-rail .audit-name{font-size:16px}
   .masthead{font-size:10px}
+  .hero-logo{right:-64px;width:320px;opacity:.14}
   .section-head{grid-template-columns:38px 1fr}
   .section-note,.docket,.actions,form.ledger-form,.wallet-line,.preview-box{margin-left:0}
   .preview-box{padding:18px}
@@ -198,6 +204,7 @@ footer{
   </header>
 
   <div class="hero">
+    <img class="hero-logo" src="equivalence-logo.webp" alt="" aria-hidden="true" width="512" height="512">
     <p class="kicker">Equivalence, entered before judgment</p>
     <h1>The rule is named <em>first.</em></h1>
     <div class="dek">
